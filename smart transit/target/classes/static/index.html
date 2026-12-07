@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Campus Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <span>THE CAMPUS <strong>LIBRARY</strong></span>
+        </div>
+        <nav class="nav-links">
+            <a href="#" class="active" onclick="switchTab('home')">HOME</a>
+            <a href="#" onclick="switchTab('catalog')">CATALOG</a>
+            <a href="#" onclick="switchTab('history')">MY ISSUED BOOKS</a>
+            <a href="#" onclick="switchTab('faqs')">FAQS</a>
+            <a href="#" onclick="switchTab('contact')">CONTACT US</a>
+        </nav>
+        <div id="userInfo" class="user-info hidden">
+            <span id="userBadge" class="user-badge"></span>
+            <button class="btn-logout" onclick="logout()">LOGOUT</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section id="homeTab">
+            <div class="landing-hero">
+                <div class="hero-text">
+                    <p class="sub-caption">A SUBSCRIPTION LIBRARY FOR THE INCURABLY CURIOUS</p>
+                    <h1 class="main-title">Unlimited books.<br>Five at a time.<br><em>Zero fuss.</em></h1>
+                    <p class="description">
+                        Browse online, allocate your stack, and collect it from our campus racks — six days a week.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn-pink" onclick="switchTab('catalog')">EXPLORE CATALOG →</button>
+                    </div>
+                </div>
+
+                <div class="stack-illustration">
+                    <div class="stamp-badge">EST. 2026<br><small>CAMPUS</small></div>
+                    <div class="book-stack">
+                        <div class="stack-card green" onclick="filterByGenre('Computer Science')">COMPUTER SCIENCE</div>
+                        <div class="stack-card pink" onclick="filterByGenre('Physics')">PHYSICS</div>
+                        <div class="stack-card orange" onclick="filterByGenre('Mathematics')">MATHEMATICS</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="loginSection" class="login-wrapper hidden">
+            <div class="login-card">
+                <h2>Campus Member Login</h2>
+                <p class="subtitle">Enter your college ID & password to borrow books</p>
+                <form onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label>COLLEGE ID</label>
+                        <input type="text" id="loginCollegeId" required placeholder="STU1024 or FAC501">
+                    </div>
+                    <div class="input-group">
+                        <label>PASSWORD</label>
+                        <input type="password" id="loginPassword" required placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn-pink full-width">LOG IN TO PORTAL</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="catalogTab" class="hidden">
+            <div class="hero-banner">
+                <h1>The catalog</h1>
+                <p class="tagline">BROWSE, LOCATE EXACT SHELVES, AND ALLOCATE YOUR BOOKS</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="search-input-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search title or author..." onkeyup="searchBooks()">
+                </div>
+                <div class="select-box">
+                    <select id="subjectSelect" onchange="onSubjectChange()">
+                        <option value="">ALL SUBJECTS</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Physics">Physics</option>
+                    </select>
+                </div>
+                <div class="select-box">
+                    <select id="topicSelect" onchange="filterBySubjectAndTopic()">
+                        <option value="">ALL TOPICS</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="book-grid" id="bookGrid"></div>
+        </section>
+
+        <section id="historyTab" class="hidden">
+            <div class="hero-banner">
+                <h1>Issued Books History</h1>
+                <p class="tagline">TRACK YOUR ACCESSED AND RETURNED BOOKS</p>
+            </div>
+            <div class="history-table-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>BOOK TITLE</th>
+                            <th>ISSUE DATE</th>
+                            <th>DUE DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="faqsTab" class="hidden">
+            <div class="hero-banner">
+                <h1>Questions, answered</h1>
+                <p class="tagline">EVERYTHING STUDENTS & FACULTY NEED TO KNOW</p>
+            </div>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <h3>How does borrowing work?</h3>
+                    <p>Students can borrow books for up to 14 days, while Faculty can borrow for up to 30 days.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contactTab" class="hidden">
+            <div class="hero-banner">
+                <h1>Say hello</h1>
+                <p class="tagline">BOOK REQUESTS, EVENT IDEAS, OR JUST TO TALK BOOKS</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card border-yellow">
+                    <p class="card-caption">WRITE TO US</p>
+                    <p class="contact-detail"><i class="fa-solid fa-envelope"></i> campuslibrary@college.edu</p>
+                    <p class="contact-detail"><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+                    <p class="sub-script">we reply between chapters</p>
+                </div>
+
+                <div class="contact-card border-green">
+                    <p class="card-caption">QUICK ASKS</p>
+                    <p class="quick-link">Request a book we don't have →</p>
+                    <p class="quick-link">Pitch a Sunday event →</p>
+                    <p class="quick-link">Gift a library pass →</p>
+                </div>
+            </div>
+
+            <div class="hero-banner" style="margin-top: 3rem;">
+                <h1>The space</h1>
+            </div>
+
+            <div class="space-grid">
+                <div class="space-card border-green">
+                    <p class="card-caption">WHERE</p>
+                    <h3>2nd Floor, Central Academic Block</h3>
+                    <p>Campus Road No. 1, Hyderabad</p>
+                    <p class="muted-text">Landmark: Opposite Computer Science Lab</p>
+                </div>
+
+                <div class="space-card border-pink">
+                    <p class="card-caption">WHEN</p>
+                    <h3>Mon–Sat: 8:00am – 8:00pm</h3>
+                    <p>Pickup boxes open all day.</p>
+                    <p>Sundays: doors open 10:30am – 5:00pm.</p>
+                </div>
+
+                <div class="space-card border-yellow">
+                    <p class="card-caption">CAN I SIT AND READ?</p>
+                    <h3>On Sundays, absolutely</h3>
+                    <p>Stay as long as you like. Weekdays are lending-only.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
